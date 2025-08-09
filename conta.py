@@ -5,12 +5,14 @@ class Conta:
         self._saldo = 0.0
         self._numero = numero
         self._agencia = "0001"
-        self._cliente = cliente
+        self._cliente = cliente # objeto da classe cliente
         self._historico = Historico()
     
+    # o metodo nova_conta ele retorna uma instancia da calsse conta, entendi que esse metodo cria um objeto da classe Conta e retorna esse objeto
     @classmethod # define um metodo como metodo de classe
     def nova_conta(cls,cliente,numero): # um metodo de classe tem o cls como primeiro argumento, ao contrario  do metodo de intancia que tem self como primeiro argumento
-        return cls(numero,cliente)
+        # print("\n=== Nova Conta ===",numero) # tests se o numero chegou aqui
+        return cls(cliente,numero)
     
     @property # define um metodo como propriedade podendo ser chamado como um atributo
     def saldo(self):
@@ -55,3 +57,6 @@ class Conta:
             print("\nOperação falhou! O valor informado é inválido.")
 
         return False   
+    
+    def str (self):
+        return f"\nnumero da Conta:{self.numero}\n titular da Conta:\n{self.cliente}\nLimite: {self.limite}\nLimite de Saques: {self.limite_saques}\n"

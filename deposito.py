@@ -1,5 +1,5 @@
 from transacao import Transacao
-class Deposito(Transacao):
+class Deposito(Transacao): # herda da classe Transacao
     def __init__(self, valor):
         self._valor = valor
 
